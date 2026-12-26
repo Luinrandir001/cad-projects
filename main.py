@@ -1,34 +1,33 @@
 
 from pathlib import Path
 
-from ocp_vscode import show
 from build123d import export_step, export_stl
+from ocp_vscode import show
 
-from models.prostopadloscian import create_model
+from models.mounting_plate import create_model
 
 
-# Parametry modelu (mm)
+# Model parameters (mm)
 PARAMETERS = {
-    "length": 40,
-    "width": 30,
-    "height": 15,
+    "length": 80,
+    "width": 50,
+    "thickness": 5,
 }
 
-# Tworzenie bryły
+# Build model
 part = create_model(**PARAMETERS)
 
-# Podgląd
+# Display model
 show(part)
 
-# Katalog eksportu
+# Export directory
 EXPORT_DIR = Path("exports")
 EXPORT_DIR.mkdir(exist_ok=True)
 
-# Eksport
-export_step(part, EXPORT_DIR / "model.step")
-export_stl(part, EXPORT_DIR / "model.stl")
+# Export CAD files
+export_step(part, EXPORT_DIR / "mounting_plate.step")
+export_stl(part, EXPORT_DIR / "mounting_plate.stl")
 
-print(f"Objętość: {part.volume:.2f} mm³")
-print(f"Wymiary: {PARAMETERS}")
-print(f"Eksport: {EXPORT_DIR.resolve()}")
-
+print(f"Volume: {part.volume:.2f} mm3")
+print(f"Parameters: {PARAMETERS}")
+print(f"Exports saved to: {EXPORT_DIR.resolve()}")
